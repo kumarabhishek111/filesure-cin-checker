@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CIN &amp; LLPIN Checker · Registry Tools</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f8;color:#142d3e;font:15px/1.55 system-ui,sans-serif}
+main,nav{width:min(1120px,92%);margin:auto}
+header{background:white;border-bottom:1px solid #dbe4e7}
+nav,.bar,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav{height:72px}
+strong,nav span,button{display:inline-flex;align-items:center;gap:8px}
+strong{font-size:19px;letter-spacing:-.6px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+strong svg{width:34px;height:34px;background:#007768;border-radius:10px;color:white;padding:5px}
+nav span,footer,small,p{color:#526875}
+nav span,footer,small{font-size:13px}
+h1{font-size:clamp(30px,4vw,46px);letter-spacing:-.05em;margin:38px 0 4px;line-height:1.2}
+p{margin:0 0 26px}
+.grid{display:grid;grid-template-columns:1.38fr 1fr;gap:22px}
+article,section{background:white;padding:24px;border-radius:17px;border:1px solid #dbe4e7;box-shadow:0 4px 12px #122e3e06;min-width:0}
+article:last-child{background:#102f41;color:white;border-color:#102f41}
+h2,label{font-size:18px;font-weight:650;margin:0;letter-spacing:-.4px}
+button{cursor:pointer;color:#006e60;background:none;border:0;font:600 14px system-ui;padding:9px 6px;border-radius:8px}
+button:hover{background:#edf6f4}
+button:disabled{color:#758591;cursor:default}
+:focus-visible{outline:3px solid #309cbe;outline-offset:2px}
+textarea{display:block;width:100%;padding:16px;border:1px solid #b9cad2;background:#fbfcfd;color:#142d3e;font:16px/1.75 monospace;border-radius:10px;margin:15px 0 4px;resize:vertical;min-height:160px}
+textarea::placeholder{color:#697e89}
+.primary{background:#007568;color:white;justify-content:center;padding:13px 22px;font-size:15px}
+.primary:hover{background:#005b51}
+.actions{margin-top:16px}
+code{display:flex;margin:21px 0 18px;font:bold clamp(14px,1.6vw,19px) monospace;gap:3px}
+code span{padding:6px 0;text-align:center;border-radius:5px;background:#ffffff10}
+dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:16px 8px;font-size:14px}
+dt{font:bold 15px monospace;margin-bottom:3px}
+dd{margin:0;color:#e2eef2}
+aside{border-top:1px solid #ffffff30;margin-top:19px;padding-top:15px;font-size:14px;color:#cfdee5}
+section{margin:24px 0;scroll-margin:15px}
+footer{margin:24px auto 45px;align-items:baseline}
+a{color:#006e60}
+#notice{color:#ac3728;font-size:14px}
+#filters{display:flex;gap:4px;flex-wrap:wrap;margin:16px 0}
+[aria-pressed=true]{background:#dff3ee}
+.row{display:grid;grid-template-columns:36px 2.1fr 1.2fr 1fr 1.35fr .7fr 1.45fr;gap:10px;padding:15px 0;border-top:1px solid #dee7eb;font-size:14px;overflow-wrap:anywhere}
+.row b{display:block;font-size:12px;color:#5c7280;font-weight:500;margin-bottom:4px}
+.id{font:600 14px/1.6 monospace;white-space:pre-wrap}
+.issue{grid-column:4/-1;color:#98392a}
+em{display:inline-block;border-radius:6px;padding:2px 8px;font:600 13px/1.6 system-ui;color:#026453;background:#ddf6ec}
+.bad{color:#9d3324;background:#ffede8}
+#pager{margin-top:15px}
+[hidden]{display:none}
+@media(max-width:920px){.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr 1fr}.issue,.id{grid-column:1/-1}.row>div:first-child{grid-column:1/-1}main{display:flex;flex-direction:column}.grid{display:contents}article:last-child{order:2;margin-top:18px}footer{order:3}section{margin-bottom:0}article,section{padding:18px}h1{margin-top:25px}nav span{font-size:12px}strong{font-size:16px}nav{height:62px}code{font-size:clamp(12px,4vw,18px)}}
+@media(max-width:480px){.primary{width:100%}nav span svg{display:none}label{font-size:16px}button{font-size:13px}.grid{gap:16px}dl{font-size:13px}}
+</style>
+<header><nav><strong><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM9 13l2 2 5-5"/></svg>Registry Tools</strong><span><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Runs on your device</span></nav></header>
+<main>
+<h1>CIN &amp; LLPIN checker</h1>
+<p>Check Indian company and LLP identifiers in bulk. See what each code means and where to fix errors.</p>
+<div class="grid">
+<article>
+<div class="bar"><label for="input">Identifiers</label><button id="sample">Try examples</button></div>
+<small>Paste one CIN or LLPIN per line.</small>
+<textarea id="input" rows="6" spellcheck="false" autocapitalize="characters" placeholder="L17110MH1973PLC019786&#10;AAA-1234&#10;U62013MH2023PTC411571"></textarea>
+<div class="bar"><small id="count">0 identifiers</small><button id="clear" disabled>Clear</button></div>
+<div id="notice" role="alert"></div>
+<div class="bar actions"><button class="primary" id="run">Check identifiers <svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button><small>Blank lines are skipped</small></div>
+</article>
+<article><h2>How to read a CIN</h2>
+<code id="example"></code><dl id="key"></dl>
+<aside><b>LLPIN · AAA-1234</b><br>Three letters, a hyphen and four digits. An LLPIN does not encode a state, year or listing status.</aside></article>
+</div>
+<section id="results" hidden tabindex="-1">
+<div class="bar"><h2 id="summary" aria-live="polite"></h2><button id="download">Download all CSV ↓</button></div>
+<div id="filters"></div><div id="rows"></div>
+<div class="bar" id="pager"><button id="prev">← Previous</button><small id="range"></small><button id="next">Next →</button></div>
+</section>
+<footer><span>Format check only. A valid code does not confirm registration or current company status.</span><a href="https://www.mca.gov.in/" target="_blank" rel="noopener noreferrer">Verify with MCA ↗</a></footer>
+</main>
+<script src="checker.js"></script>
+<script src="app.js"></script>
+</html>
